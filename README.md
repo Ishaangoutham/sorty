@@ -57,9 +57,9 @@ others/
 
 
 ## FUTURE IMPROVEMENTS
-[x] Replace if/elif checks with a dictionary for easier category updates
-[x] Only create folders when at least one matching file is found
-[x] Handle duplicate filenames by auto-renaming (e.g., file_1.pdf)
-[ ] Skip temporary download files (.crdownload, .part, .tmp) and hidden files
-[ ] Add support for pointing the script at a specific folder (like Downloads)
-[ ] Add a --dry-run preview mode
+1. [x] Replace if/elif checks with a dictionary for easier category updates
+2. [x] Only create folders when at least one matching file is found
+3. [x] Handle duplicate filenames by auto-renaming (e.g., file_1.pdf)
+4. [ ] Skip temporary download files (.crdownload, .part, .tmp) and hidden files
+5. [ ] Add support for pointing the script at a specific folder (like Downloads)
+6. [ ] Add a --dry-run preview mode

@@ -1,22 +1,22 @@
 import os
-#create folders
-os.makedirs("images",exist_ok=True)
-os.makedirs("pdfs",exist_ok=True)
-os.makedirs("docs",exist_ok=True)
-os.makedirs("others",exist_ok=True)
-
 #script name
 script_name = os.path.basename(__file__)
-
 #list of diff file
-
-limage = [".png",".jpg",".jpeg"]
-ldocs = [".docx",".xlsx",".pptx"]
-
+files={
+    "image":[".png",".jpg",".jpeg"],
+    "docs":[".docx",".xlsx",".pptx"],
+    "zip":[".zip",".zipx",".z01",".z02"],
+    "pdf":[".pdf"]
+}
 #function to move
-def move(i,destination):
-            if os.path.exists(destination):
-                print(i,": already exists")
+def move(i,destination,n=0):
+            l,m=os.path.split(destination)
+            j,k=os.path.splitext(i)
+            while os.path.exists(destination):
+                
+                n+=1
+                destination = os.path.join(l,f"{j}_{n}{k}")
+                
             else:
                 os.rename(i,destination)
 
@@ -25,15 +25,13 @@ l=os.listdir()
 for i in l:
     if os.path.isfile(i) and i != script_name:
         n,e=os.path.splitext(i)
-        if e.lower() in limage:
-            destination=os.path.join("images",i)
-            move(i,destination)
-        elif e.lower() in ldocs:
-            destination = os.path.join("docs",i)
-            move(i,destination)
-        elif e.lower() == ".pdf":
-            destination=os.path.join("pdfs",i)
-            move(i,destination)
+        for j,k in files.items():
+            if e.lower() in k :
+                os.makedirs(j,exist_ok=True)
+                destination=os.path.join(j,i)
+                move(i,destination)
+                break
         else:
+            os.makedirs("others",exist_ok=True)
             destination=os.path.join("others",i)
             move(i,destination)

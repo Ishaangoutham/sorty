@@ -61,5 +61,5 @@ others/
 2. [x] Only create folders when at least one matching file is found
 3. [x] Handle duplicate filenames by auto-renaming (e.g., file_1.pdf)
 4. [x] Skip temporary download files (.crdownload, .part, .tmp) and hidden files
-5. [ ] Add support for pointing the script at a specific folder (like Downloads)
+5. [x] Add support for pointing the script at a specific folder (like Downloads)
 6. [ ] Add a --dry-run preview mode

@@ -1,4 +1,8 @@
 import os
+#point script towards downloads
+user=os.path.expanduser("~")
+target = os.path.join(user,"Downloads")
+os.chdir(target)
 #script name
 script_name = os.path.basename(__file__)
 #list of diff file

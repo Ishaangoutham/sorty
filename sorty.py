@@ -10,13 +10,15 @@ files={
     "image":[".png",".jpg",".jpeg"],
     "docs":[".docx",".xlsx",".pptx"],
     "zip":[".zip",".zipx",".z01",".z02"],
-    "pdf":[".pdf"]
+    "pdf":[".pdf"],
+    "video":[".mp4",".mov",".mkv",".webm"]
 }
 #list of things to skip
 downloads=[".download",".crdownload",".part",".tmp",".temp"]
 
-#function to move
-def move(i,destination,n=0):
+#function to show
+planned_moves=[]
+def show(i,destination,n=0):
             l,m=os.path.split(destination)
             j,k=os.path.splitext(i)
             while os.path.exists(destination):
@@ -24,7 +26,7 @@ def move(i,destination,n=0):
                 destination = os.path.join(l,f"{j}_{n}{k}")
                 
             else:
-                os.rename(i,destination)
+                planned_moves.append((i,destination))
 
 #checking the files in the directory
 l=os.listdir()
@@ -34,11 +36,22 @@ for i in l:
         if e.lower() not in downloads:
             for j,k in files.items():
                 if e.lower() in k:
-                    os.makedirs(j,exist_ok=True)
                     destination=os.path.join(j,i)
-                    move(i,destination)
+                    show(i,destination)
                     break
             else:
-                os.makedirs("others",exist_ok=True)
                 destination=os.path.join("others",i)
-                move(i,destination)
+                show(i,destination)
+#print planned moves
+if  planned_moves==[] :
+    print("nothing to do")
+else:
+    for i in planned_moves:
+        print(f"{i[0]}->{i[1]}")
+    choice = input("continue sorting? (y/n):")
+    #function to move
+    if choice.lower().strip()=="y":
+        for i in planned_moves:
+            j=os.path.dirname(i[1])
+            os.makedirs(j,exist_ok= True)
+            os.rename(i[0],i[1])

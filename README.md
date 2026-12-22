@@ -2,6 +2,10 @@
 
 A lightweight Python script built with the standard `os` module that automatically sorts files in your `Downloads` folder (or any target directory) into categorized subfolders based on file type.
 
+## What's New in v4
+- **Preview & confirmation workflow:** Displays all planned file moves first and prompts `(y/n)` before touching the disk—canceling leaves no empty folders behind.
+- **Added `video` category:** Supports `.mp4`, `.mov`, `.mkv`, and `.webm` files.
+
 ## What's New in v3
 - **Targets `Downloads` automatically:** Uses `os.path.expanduser("~")` and `os.chdir()` so you can run the script from anywhere.
 - **Skips temporary & hidden files:** Ignores dotfiles (like `.gitignore`) and incomplete browser downloads (`.download`, `.crdownload`, `.part`, `.tmp`, `.temp`).
@@ -21,9 +25,11 @@ A lightweight Python script built with the standard `os` module that automatical
    - **docs:** `.docx`, `.xlsx`, `.pptx`
    - **zip:** `.zip`, `.zipx`, `.z01`, `.z02`
    - **pdf:** `.pdf`
+   - **video:** `.mp4`, `.mov`, `.mkv`, `.webm`
    - **others:** everything else
-5. Creates the matching subfolder only when needed using `os.makedirs(..., exist_ok=True)`.
-6. Moves the file safely into that folder. If a file with the same name already exists, it appends an incrementing number (`_1`, `_2`, etc.) before the extension instead of overwriting it.
+5. Queues every planned move (including `_1`, `_2`, etc. duplicate renaming) into a list without modifying the disk.
+6. Prints the preview and asks `continue sorting? (y/n):`.
+7. Only if you confirm with `y`, creates the matching subfolders using `os.path.dirname()` and `os.makedirs(..., exist_ok=True)`, then moves the files.
 
 ## Example
 **Before (`~/Downloads`):**
@@ -32,12 +38,24 @@ photo.png
 photo.png (duplicate)
 report.pdf
 archive.zip
+clip.mp4
 notes.txt
 movie.part
 .hidden_file
 ```
 
-**After:**
+**Preview output:**
+```
+photo.png->image/photo.png
+photo.png->image/photo_1.png
+report.pdf->pdf/report.pdf
+archive.zip->zip/archive.zip
+clip.mp4->video/clip.mp4
+notes.txt->others/notes.txt
+continue sorting? (y/n): y
+```
+
+**After: (`~/Downloads`):**
 ```
 image/
   photo.png
@@ -46,6 +64,8 @@ pdf/
   report.pdf
 zip/
   archive.zip
+video/
+  clip.mp4
 others/
   notes.txt
 movie.part
@@ -54,10 +74,12 @@ movie.part
 ## HOW TO RUN
 1. Run the script from anywhere in your terminal 
     (recommended: test on a dummy folder first by temporarily changing "Downloads" in the script):
-2. Open a terminal in that folder and run:
+2. 
    ```
    python sorty.py
    ```
+3. Review the planned moves printed in the terminal and type y to proceed or n to cancel.
+
 ## REQUIREMENTS
 1. Python 3
 2. No external libraries needed (uses only the built-in `os` module)
@@ -67,6 +89,6 @@ movie.part
 1. [x] Replace if/elif checks with a dictionary for easier category updates
 2. [x] Only create folders when at least one matching file is found
 3. [x] Handle duplicate filenames by auto-renaming (e.g., file_1.pdf)
-4. [x] Skip temporary download files (.crdownload, .part, .tmp) and hidden files
+4. [x] Skip temporary download files (.download, .crdownload, .part, .tmp, .temp) and hidden files
 5. [x] Add support for pointing the script at a specific folder (like Downloads)
-6. [ ] Add a --dry-run preview mode
+6. [x] Add a preview & confirmation mode before moving files

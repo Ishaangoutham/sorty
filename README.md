@@ -55,7 +55,7 @@ notes.txt->others/notes.txt
 continue sorting? (y/n): y
 ```
 
-**After: (`~/Downloads`):**
+**After (`~/Downloads`):**
 ```
 image/
   photo.png
@@ -72,13 +72,26 @@ movie.part
 .hidden_file
 ```
 ## HOW TO RUN
-1. Run the script from anywhere in your terminal 
-    (recommended: test on a dummy folder first by temporarily changing "Downloads" in the script):
-2. 
+1. Open a terminal inside your sorty project folder (or pass the full path to sorty.py) and run:  
    ```
    python sorty.py
    ```
-3. Review the planned moves printed in the terminal and type y to proceed or n to cancel.
+2. Review the planned moves printed in the terminal and type y to proceed or n to cancel.
+
+## Changing the Target Folder
+By default, sorty.py organizes ~/Downloads. To test on a dummy folder or target a different directory, edit the target line at the top of sorty.py:
+```
+# Default (~/Downloads)
+target = os.path.join(user, "Downloads")
+
+# Nested folder (e.g., ~/Documents/test)
+target = os.path.join(user, "Documents", "test")
+
+# Any other folder directly inside your home directory (e.g., ~/Desktop)
+target = os.path.join(user, "Desktop")
+```
+
+Just pass each subfolder name as a separate argument to os.path.join().
 
 ## REQUIREMENTS
 1. Python 3
